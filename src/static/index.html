@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIF Quality Enhancer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">GIF Quality Enhancer</h1>
+            <p class="subtitle">Enhance your GIFs with AI-powered sharpening and upscaling</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drop your GIF here or click to browse</h3>
+                    <p>Supports animated and static GIFs up to 50MB</p>
+                    <input type="file" id="fileInput" accept=".gif" hidden>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                    </div>
+                    <button class="remove-file" id="removeFile">✕</button>
+                </div>
+            </section>
+
+            <!-- Enhancement Controls -->
+            <section class="controls-section" id="controlsSection" style="display: none;">
+                <h3>Enhancement Settings</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="sharpnessSlider">Sharpness: <span id="sharpnessValue">1.5</span>x</label>
+                        <input type="range" id="sharpnessSlider" min="0.1" max="5.0" step="0.1" value="1.5">
+                        <div class="slider-labels">
+                            <span>Soft</span>
+                            <span>Sharp</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="scaleSelect">Scale Factor</label>
+                        <select id="scaleSelect">
+                            <option value="1">1x (Original)</option>
+                            <option value="2">2x (Double)</option>
+                            <option value="4">4x (Quadruple)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="fast">Fast</button>
+                    <button class="preset-btn active" data-preset="balanced">Balanced</button>
+                    <button class="preset-btn" data-preset="quality">High Quality</button>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <h3>Preview</h3>
+                <div class="preview-container">
+                    <div class="preview-item">
+                        <h4>Original</h4>
+                        <div class="image-container">
+                            <img id="originalImage" alt="Original GIF">
+                            <div class="image-info">
+                                <span id="originalSize"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-arrow">→</div>
+                    <div class="preview-item">
+                        <h4>Enhanced</h4>
+                        <div class="image-container">
+                            <div class="placeholder" id="enhancedPlaceholder">
+                                <span>Click "Enhance GIF" to see result</span>
+                            </div>
+                            <img id="enhancedImage" alt="Enhanced GIF" style="display: none;">
+                            <div class="image-info">
+                                <span id="enhancedSize"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="actions-section" id="actionsSection" style="display: none;">
+                <button class="btn btn-primary" id="enhanceBtn">
+                    <span class="btn-text">Enhance GIF</span>
+                    <div class="spinner" style="display: none;"></div>
+                </button>
+                <button class="btn btn-secondary" id="downloadBtn" style="display: none;">
+                    Download Enhanced GIF
+                </button>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processing your GIF...</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Python, Flask, and Pillow • Enhance your GIFs with AI</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
